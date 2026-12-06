@@ -1,0 +1,27 @@
+ARG FEDORA_VERSION=45
+
+FROM fedora:${FEDORA_VERSION} AS build
+
+RUN dnf -y install rpm-build rpmdevtools cmake gcc-c++ ncurses-devel \
+    && dnf clean all
+
+WORKDIR /root
+COPY . /tmp/tcpview-cli
+RUN version="$(sed -n 's/^Version: *//p' /tmp/tcpview-cli/rpm/tcpview-cli.spec)" \
+    && rpmdev-setuptree \
+    && cp -r /tmp/tcpview-cli "/tmp/tcpview-cli-${version}" \
+    && tar -C /tmp -czf "rpmbuild/SOURCES/tcpview-cli-${version}.tar.gz" "tcpview-cli-${version}" \
+    && rpmbuild -ba --define "tcpview_werror 1" /tmp/tcpview-cli/rpm/tcpview-cli.spec \
+    && mkdir -p /out \
+    && cp rpmbuild/RPMS/*/*.rpm rpmbuild/SRPMS/*.rpm /out/
+
+FROM scratch AS rpm
+COPY --from=build /out /
+
+FROM fedora:${FEDORA_VERSION}
+
+COPY --from=build /out /out
+RUN dnf -y install /out/tcpview-cli-[0-9]*.$(uname -m).rpm whois \
+    && dnf clean all
+ENV TERM=xterm-256color
+ENTRYPOINT ["/usr/bin/tcpview-cli"]

@@ -1,0 +1,43 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ubuntu:
+    name: Ubuntu build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and test
+        run: docker build --progress=plain --target build -t tcpview-cli:build .
+      - name: Snapshot mode smoke test
+        run: |
+          docker build -t tcpview-cli:dev .
+          docker run --rm tcpview-cli:dev --once -v processes > /dev/null
+
+  fedora:
+    name: Fedora build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build RPM and test
+        run: docker build --progress=plain -f Dockerfile.fedora --target rpm -o dist .
+      - name: List packages
+        run: ls -l dist

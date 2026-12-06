@@ -15,3 +15,5 @@ cmake-build-*
 build
 old/
 /.vs
+dist/
+memory/
