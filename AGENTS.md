@@ -30,8 +30,12 @@ that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). Keep 
 `CMakeLists.txt`, `debian/changelog` and the spec file equal.
 
 GitHub Actions (`.github/workflows/build.yml`) runs the same Docker builds on every pull request
-and on `main`; the jobs `Ubuntu build` and `Fedora build` are the required status checks of the
-branch ruleset, so keep these job names stable. Actions are pinned by commit SHA, Dependabot
+and on `main`; the jobs `Image check`, `Ubuntu build` and `Fedora build` are the required status
+checks of the branch ruleset, so keep these job names stable. `Image check`
+(`.github/scripts/check_images.py`) fails when Markdown, HTML or SVG files load images or other
+content from outside the repository; the only allowed absolute prefix is this repository on
+github.com (status badges). Local Markdown previews load images directly, so external images
+would leak the reader's address. Actions are pinned by commit SHA, Dependabot
 updates them.
 
 Both Docker builds use `-DTCPVIEW_WERROR=ON`: the code must compile without warnings.

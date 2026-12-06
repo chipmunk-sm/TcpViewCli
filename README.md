@@ -1,5 +1,8 @@
 # tcpview-cli (Experimental / not manually tested)
 
+[![build](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/build.yml/badge.svg)](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/build.yml)
+[![Dependabot Updates](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/dependabot/dependabot-updates)
+
 Console viewer of network connections, processes and open files for Linux.
 
 `tcpview-cli` is the terminal version of [TcpView For Linux](https://github.com/chipmunk-sm/tcpview).
