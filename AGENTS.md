@@ -29,6 +29,11 @@ Packaging: `debian/` for Debian and Ubuntu, `rpm/tcpview-cli.spec` for Fedora (4
 that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). Keep the version in
 `CMakeLists.txt`, `debian/changelog` and the spec file equal.
 
+GitHub Actions (`.github/workflows/build.yml`) runs the same Docker builds on every pull request
+and on `main`; the jobs `Ubuntu build` and `Fedora build` are the required status checks of the
+branch ruleset, so keep these job names stable. Actions are pinned by commit SHA, Dependabot
+updates them.
+
 Both Docker builds use `-DTCPVIEW_WERROR=ON`: the code must compile without warnings.
 They also build with `-DTCPVIEW_TESTS=ON` and run `ctest`. `tests/source_check.cpp` compares the
 netlink `sock_diag` dump with `/proc/net` on the build host (keys, state, inode, uid) and prints
