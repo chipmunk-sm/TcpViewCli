@@ -1,0 +1,19 @@
+Source: tcpview-cli
+Section: net
+Priority: optional
+Maintainer: chipmunk.sm <dannico@linuxmail.org>
+Build-Depends: debhelper (>= 10),
+               cmake,
+               libncurses-dev
+Standards-Version: 4.1.3
+Homepage: https://github.com/chipmunk-sm/tcpview-cli
+
+Package: tcpview-cli
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: sudo, whois
+Description: Console viewer of network connections, processes and open files
+ tcpview-cli is an interactive terminal application, similar to top and
+ htop, that shows TCP, UDP and RAW sockets with their state, remote host
+ and owning process, a tree of all processes and their open files.
+ It works over SSH and has no GUI dependencies.

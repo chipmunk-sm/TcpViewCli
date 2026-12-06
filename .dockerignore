@@ -1,0 +1,6 @@
+.git
+build
+build-*
+old
+.vs
+dist
