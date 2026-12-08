@@ -26,12 +26,41 @@ docker build -f Dockerfile.fedora --target rpm -o dist .
 ```
 
 Packaging: `debian/` for Debian and Ubuntu, `rpm/tcpview-cli.spec` for Fedora (45 is the minimum
-that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). Keep the version in
-`CMakeLists.txt`, `debian/changelog` and the spec file equal.
+that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). Ubuntu packages are
+also built by a Launchpad recipe (Jammy and newer) from `main`; it takes the upstream version
+from `debian/changelog` and adds `-0~<time>`.
 
-GitHub Actions (`.github/workflows/build.yml`) runs the same Docker builds on every pull request
-and on `main`; the jobs `Image check`, `Ubuntu build` and `Fedora build` are the required status
-checks of the branch ruleset, so keep these job names stable. `Image check`
+## Versioning
+
+The version is `MAJOR.MINOR.PATCH` and lives in three places that must be equal:
+
+- `CMakeLists.txt`: `project(tcpview-cli VERSION x.y.z)`, compiled into `--version` and help;
+- `debian/changelog`: first entry `tcpview-cli (x.y.z-1)`;
+- `rpm/tcpview-cli.spec`: `Version: x.y.z`, `Release: 1%{?dist}` and a first `%changelog` entry
+  ending with `- x.y.z-1`.
+
+`PATCH` for fixes, `MINOR` for new features, options or views, `MAJOR` when the configuration
+file, the Record log or the export formats change incompatibly. The Debian revision and the RPM
+release go back to `1` with every new version and grow only for packaging changes.
+
+Release steps:
+
+1. One pull request changes the version in all three files and adds the changelog entries
+   (`dch -v x.y.z-1` or by hand, same text in both changelogs).
+2. After it is merged, tag the merge commit on `main` with an annotated tag `vx.y.z`
+   (`git tag -a vx.y.z -m "tcpview-cli x.y.z"`, `git push origin vx.y.z`), optionally create a
+   GitHub release from it. Tags are never moved or reused.
+3. Launchpad picks up `main` by itself; packages built between releases sort before the release
+   with the same version (`x.y.z-0~...` < `x.y.z-1`).
+
+`Version check` (`.github/scripts/check_version.py`) fails when the three files disagree, when the
+RPM `Release` differs from its newest `%changelog` entry, and on a tag push when the tag is not
+`v` plus the version.
+
+GitHub Actions (`.github/workflows/build.yml`) runs the same Docker builds on every pull request,
+on `main` and on `v*` tags; the jobs `Image check`, `Version check`, `Ubuntu build` and
+`Fedora build` are the required status checks of the branch ruleset, so keep these job names
+stable. `Image check`
 (`.github/scripts/check_images.py`) fails when Markdown, HTML or SVG files load images or other
 content from outside the repository; the only allowed absolute prefix is this repository on
 github.com (status badges). Local Markdown previews load images directly, so external images
