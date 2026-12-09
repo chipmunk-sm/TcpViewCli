@@ -66,8 +66,8 @@ on `main` and on `v*` tags; the jobs `Image check`, `Version check`, `Ubuntu bui
 `Fedora build` are the required status checks of the branch ruleset, so keep these job names
 stable. `Image check`
 (`.github/scripts/check_images.py`) fails when Markdown, HTML or SVG files load images or other
-content from outside the repository; the only allowed absolute prefix is this repository on
-github.com (status badges). Local Markdown previews load images directly, so external images
+content from outside the repository; the only allowed absolute prefixes are this repository on
+github.com and this project on Copr (status badges). Local Markdown previews load images directly, so external images
 would leak the reader's address. Actions are pinned by commit SHA, Dependabot
 updates them.
 

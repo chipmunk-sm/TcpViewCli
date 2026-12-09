@@ -3,7 +3,10 @@ import re
 import subprocess
 import sys
 
-ALLOWED_PREFIXES = ("https://github.com/chipmunk-sm/TcpViewCli/",)
+ALLOWED_PREFIXES = (
+    "https://github.com/chipmunk-sm/TcpViewCli/",
+    "https://copr.fedorainfracloud.org/coprs/chipmunk-sm/TcpViewCli/",
+)
 
 FENCE = re.compile(r"^ {0,3}(```|~~~).*?^ {0,3}\1[^\n]*$", re.M | re.S)
 INLINE_CODE = re.compile(r"(`+)(?:(?!\1).)+?\1", re.S)

@@ -2,6 +2,7 @@
 
 [![build](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/build.yml/badge.svg)](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/build.yml)
 [![Dependabot Updates](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/dependabot/dependabot-updates)
+[![Copr build status](https://copr.fedorainfracloud.org/coprs/chipmunk-sm/TcpViewCli/package/tcpview-cli/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/chipmunk-sm/TcpViewCli/package/tcpview-cli/)
 
 Console viewer of network connections, processes and open files for Linux.
 
