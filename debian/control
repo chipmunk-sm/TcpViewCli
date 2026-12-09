@@ -6,7 +6,7 @@ Build-Depends: debhelper (>= 10),
                cmake,
                libncurses-dev
 Standards-Version: 4.1.3
-Homepage: https://github.com/chipmunk-sm/tcpview-cli
+Homepage: https://github.com/chipmunk-sm/TcpViewCli
 
 Package: tcpview-cli
 Architecture: linux-any

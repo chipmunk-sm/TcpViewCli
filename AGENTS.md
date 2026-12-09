@@ -28,7 +28,11 @@ docker build -f Dockerfile.fedora --target rpm -o dist .
 Packaging: `debian/` for Debian and Ubuntu, `rpm/tcpview-cli.spec` for Fedora (45 is the minimum
 that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). Ubuntu packages are
 also built by a Launchpad recipe (Jammy and newer) from `main`; it takes the upstream version
-from `debian/changelog` and adds `-0~<time>`.
+from `debian/changelog` and adds `-0~<time>`. Fedora packages are built by Copr from `main`
+(SCM source, build method `make srpm`): `.copr/Makefile` packs `git archive HEAD` into the
+`Source0` tarball and builds the SRPM. When `HEAD` is not the `v<version>` tag, the `Release` of
+the built copy becomes `0.<commit time>.git<hash>`, so snapshots sort before the release.
+Try it locally in a `fedora` container: `make -f .copr/Makefile srpm outdir=/tmp/srpm`.
 
 ## Versioning
 
@@ -62,8 +66,8 @@ on `main` and on `v*` tags; the jobs `Image check`, `Version check`, `Ubuntu bui
 `Fedora build` are the required status checks of the branch ruleset, so keep these job names
 stable. `Image check`
 (`.github/scripts/check_images.py`) fails when Markdown, HTML or SVG files load images or other
-content from outside the repository; the only allowed absolute prefix is this repository on
-github.com (status badges). Local Markdown previews load images directly, so external images
+content from outside the repository; the only allowed absolute prefixes are this repository on
+github.com and this project on Copr (status badges). Local Markdown previews load images directly, so external images
 would leak the reader's address. Actions are pinned by commit SHA, Dependabot
 updates them.
 

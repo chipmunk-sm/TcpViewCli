@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Console viewer of network connections, processes and open files
 
 License:        GPL-3.0-or-later
-URL:            https://github.com/chipmunk-sm/tcpview-cli
+URL:            https://github.com/chipmunk-sm/TcpViewCli
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  cmake >= 3.12
