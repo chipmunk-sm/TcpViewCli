@@ -28,7 +28,11 @@ docker build -f Dockerfile.fedora --target rpm -o dist .
 Packaging: `debian/` for Debian and Ubuntu, `rpm/tcpview-cli.spec` for Fedora (45 is the minimum
 that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). Ubuntu packages are
 also built by a Launchpad recipe (Jammy and newer) from `main`; it takes the upstream version
-from `debian/changelog` and adds `-0~<time>`.
+from `debian/changelog` and adds `-0~<time>`. Fedora packages are built by Copr from `main`
+(SCM source, build method `make srpm`): `.copr/Makefile` packs `git archive HEAD` into the
+`Source0` tarball and builds the SRPM. When `HEAD` is not the `v<version>` tag, the `Release` of
+the built copy becomes `0.<commit time>.git<hash>`, so snapshots sort before the release.
+Try it locally in a `fedora` container: `make -f .copr/Makefile srpm outdir=/tmp/srpm`.
 
 ## Versioning
 
