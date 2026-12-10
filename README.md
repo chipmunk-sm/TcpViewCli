@@ -19,6 +19,32 @@ tcp      XXX.XXX.XXX.XXX  22 (ssh)   established laptop.lan  YYY.YYY.YYY.YYY   5
 F1Help F2Sudo F3Filter F4Whois F5Pause F6Record F7Kill F8Save F9Sort F10Quit
 ```
 
+## Install
+
+Ubuntu (22.04 Jammy and newer), packages built by
+[Launchpad](https://launchpad.net/~chipmunk.sm/+archive/ubuntu/ppa) from `main`:
+
+```bash
+sudo add-apt-repository ppa:chipmunk.sm/ppa
+sudo apt-get update
+sudo apt-get install tcpview-cli
+```
+
+The `.deb` files can also be downloaded from the
+[package list](https://launchpad.net/~chipmunk.sm/+archive/ubuntu/ppa/+packages).
+
+Fedora (45, x86_64 and aarch64), packages built by
+[Copr](https://copr.fedorainfracloud.org/coprs/chipmunk-sm/TcpViewCli/) from `main`:
+
+```bash
+sudo dnf copr enable chipmunk-sm/TcpViewCli
+sudo dnf install tcpview-cli
+```
+
+If `dnf copr` is unknown, install the plugin first: `sudo dnf install dnf5-plugins`.
+
+Updates arrive with the usual `apt-get upgrade` / `dnf upgrade`. Other systems: see [Build](#build).
+
 ## Views
 
 | Key | View        | Content                                                                                   |
