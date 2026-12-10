@@ -20,13 +20,19 @@ The development host may be Windows, builds are checked in Docker:
 ```bash
 docker build --target build -t tcpview-cli:build .
 docker build -t tcpview-cli:dev .
+docker build --target deb -o dist .
 docker run --rm --net=host --pid=host --cap-add SYS_PTRACE tcpview-cli:dev --once -v processes
 docker build -f Dockerfile.fedora -t tcpview-cli:fedora .
 docker build -f Dockerfile.fedora --target rpm -o dist .
 ```
 
 Packaging: `debian/` for Debian and Ubuntu, `rpm/tcpview-cli.spec` for Fedora (45 is the minimum
-that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). Ubuntu packages are
+that is checked, `Dockerfile.fedora` takes `--build-arg FEDORA_VERSION=`). `data/` holds the
+desktop menu entry (`Terminal=true`) and the icon, installed by CMake as
+`share/applications/tcpview-cli.desktop` and `share/icons/hicolor/scalable/apps/tcpview-cli.svg`;
+the spec lists both and runs `desktop-file-validate` in `%check`; the `deb` target of
+`Dockerfile` builds the Debian package with `dpkg-buildpackage`, validates the desktop entry and
+checks that the icon is packaged (CI runs it in `Ubuntu build`). Ubuntu packages are
 also built by a Launchpad recipe (Jammy and newer) from `main`; it takes the upstream version
 from `debian/changelog` and adds `-0~<time>`. Fedora packages are built by Copr from `main`
 (SCM source, build method `make srpm`): `.copr/Makefile` packs `git archive HEAD` into the

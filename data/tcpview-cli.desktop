@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=TcpView CLI
+GenericName=Network Connections Viewer
+Comment=View network connections, processes and open files
+Exec=tcpview-cli
+Icon=tcpview-cli
+Terminal=true
+Categories=System;Monitor;ConsoleOnly;
+Keywords=tcp;udp;socket;network;connection;port;process;netstat;

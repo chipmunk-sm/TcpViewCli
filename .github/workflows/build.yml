@@ -47,6 +47,10 @@ jobs:
           persist-credentials: false
       - name: Build and test
         run: docker build --progress=plain --target build -t tcpview-cli:build .
+      - name: Debian package, desktop entry and icon
+        run: |
+          docker build --progress=plain --target deb -o dist .
+          ls -l dist
       - name: Snapshot mode smoke test
         run: |
           docker build -t tcpview-cli:dev .

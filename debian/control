@@ -16,4 +16,4 @@ Description: Console viewer of network connections, processes and open files
  tcpview-cli is an interactive terminal application, similar to top and
  htop, that shows TCP, UDP and RAW sockets with their state, remote host
  and owning process, a tree of all processes and their open files.
- It works over SSH and has no GUI dependencies.
+ It works over SSH and has no GUI toolkit dependencies.
