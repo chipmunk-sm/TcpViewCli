@@ -1,0 +1,22 @@
+<svg width="128" height="128" aria-label="TcpViewForLinuxCLI" role="img" version="1.1" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+ <g transform="matrix(1.0462 0 0 1.0648 -2.9572 -4.148)">
+  <path d="m30.04 44.593-2.4257-33.962 21.832 19.407c4.8515-1.2129 24.257-1.2129 29.109 0l21.832-19.407-2.4257 33.962z" fill="#1e293b" stroke="#0f172a" stroke-linejoin="round" stroke-width="3.6387"/>
+  <polygon transform="matrix(1.2129 0 0 1.2129 -13.624 -13.628)" points="38 27 48 37 39 43" fill="#f43f5e" opacity=".75"/>
+  <polygon transform="matrix(1.2129 0 0 1.2129 -13.624 -13.628)" points="90 27 80 37 89 43" fill="#f43f5e" opacity=".75"/>
+  <ellipse cx="49.446" cy="40.954" rx="5.4579" ry="4.2453" fill="#34d399" stroke-width="1.2129"/>
+  <ellipse cx="78.554" cy="40.954" rx="5.4579" ry="4.2453" fill="#34d399" stroke-width="1.2129"/>
+  <g fill="#0f172a">
+   <rect x="48.233" y="37.922" width="2.4257" height="6.0647" rx="1.2129" stroke-width="1.2129"/>
+   <rect x="77.342" y="37.922" width="2.4257" height="6.0647" rx="1.2129" stroke-width="1.2129"/>
+   <rect x="10.634" y="49.445" width="106.73" height="67.924" rx="12.129" stroke="#475569" stroke-width="3.6387"/>
+  </g>
+  <rect x="19.124" y="57.935" width="89.753" height="50.943" rx="7.2772" fill="#022c22" stroke-width="1.2129"/>
+  <g transform="matrix(2.2014 0 0 2.8645 24.374 62.721)" fill="#6ee7b7">
+   <path d="m0 0h10v3h-3.5v11h-3v-11h-3.5z"/>
+   <path d="m23 3.4c-0.8-2.2-2.7-3.4-5-3.4-2.9 0-5 2.3-5 7s2.1 7 5 7c2.3 0 4.2-1.2 5-3.4l-2.8-1c-0.4 1.1-1.2 1.7-2.2 1.7-1.4 0-2.1-1.5-2.1-4.3s0.7-4.3 2.1-4.3c1 0 1.8 0.6 2.2 1.7z"/>
+   <path d="m26 0h5.8c2.7 0 4.2 1.7 4.2 4.5s-1.5 4.5-4.2 4.5h-2.8v5h-3zm3 2.6v3.8h2.5c1.2 0 1.7-0.7 1.7-1.9s-0.5-1.9-1.7-1.9z" fill-rule="evenodd"/>
+  </g>
+  <ellipse cx="21.595" cy="44.696" rx="8.4901" ry="5.4582" fill="#1e293b" stroke="#0f172a" stroke-width="2.4258"/>
+  <ellipse cx="106.24" cy="49.664" rx="8.4901" ry="5.4582" fill="#1e293b" stroke="#0f172a" stroke-width="2.4258"/>
+ </g>
+</svg>

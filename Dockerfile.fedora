@@ -2,7 +2,7 @@ ARG FEDORA_VERSION=45
 
 FROM fedora:${FEDORA_VERSION} AS build
 
-RUN dnf -y install rpm-build rpmdevtools cmake gcc-c++ ncurses-devel \
+RUN dnf -y install rpm-build rpmdevtools cmake gcc-c++ ncurses-devel desktop-file-utils \
     && dnf clean all
 
 WORKDIR /root

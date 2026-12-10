@@ -7,7 +7,7 @@
 Console viewer of network connections, processes and open files for Linux.
 
 `tcpview-cli` is the terminal version of [TcpView For Linux](https://github.com/chipmunk-sm/tcpview).
-It is an interactive full-screen tool in the spirit of `top` and `htop`: no GUI dependencies,
+It is an interactive full-screen tool in the spirit of `top` and `htop`: no GUI toolkit dependencies,
 works over SSH and inside `tmux` / `screen`, and can print a snapshot for scripts.
 
 ```
@@ -43,6 +43,7 @@ sudo dnf install tcpview-cli
 
 If `dnf copr` is unknown, install the plugin first: `sudo dnf install dnf5-plugins`.
 
+The packages add a menu entry, "TcpView CLI", that opens the program in a terminal.
 Updates arrive with the usual `apt-get upgrade` / `dnf upgrade`. Other systems: see [Build](#build).
 
 ## Views
@@ -324,9 +325,10 @@ docker run --rm -it --net=host --pid=host --cap-add SYS_PTRACE tcpview-cli:fedor
 Natively on Fedora:
 
 ```bash
-sudo dnf install rpm-build rpmdevtools cmake gcc-c++ ncurses-devel
+sudo dnf install rpm-build rpmdevtools cmake gcc-c++ ncurses-devel desktop-file-utils
 rpmdev-setuptree
-git archive --prefix=tcpview-cli-1.0.0/ -o ~/rpmbuild/SOURCES/tcpview-cli-1.0.0.tar.gz HEAD
+version=$(rpmspec -q --srpm --qf '%{version}' rpm/tcpview-cli.spec)
+git archive --prefix=tcpview-cli-$version/ -o ~/rpmbuild/SOURCES/tcpview-cli-$version.tar.gz HEAD
 rpmbuild -ba rpm/tcpview-cli.spec
 ```
 
