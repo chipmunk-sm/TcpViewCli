@@ -32,7 +32,14 @@ public:
     virtual bool shouldExit() const = 0;
 };
 
-void showText(DialogHost &host, const std::string &title, const std::string &text);
+struct TextAction {
+    wchar_t key = 0;
+    std::string label;
+    std::function<std::string()> run;
+};
+
+void showText(DialogHost &host, const std::string &title, const std::string &text,
+              const std::vector<TextAction> &actions = {});
 int chooseFromList(DialogHost &host, const std::string &title, const std::vector<std::string> &items, int current);
 bool toggleList(DialogHost &host, const std::string &title, const std::vector<std::string> &items,
                 std::vector<bool> &states);

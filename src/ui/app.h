@@ -86,6 +86,9 @@ private:
     void actionInspect();
     void actionWhois();
     void actionCopy();
+    void writeClipboard(const std::string &text);
+    std::string saveText(const std::string &name, const std::string &text);
+    std::vector<TextAction> textActions(const std::string &name, const std::string &text);
     void actionSave();
     void actionSort();
     void actionColumns();

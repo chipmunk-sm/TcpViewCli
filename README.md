@@ -94,7 +94,7 @@ Updates arrive with the usual `apt-get upgrade` / `dnf upgrade`. Other systems: 
 | `+` `-`        |             | Expand / collapse a tree branch                                 |
 | `<` `>` `i`    |             | Sort by previous / next column, invert order                    |
 | `c`            |             | Show / hide columns                                             |
-| Enter          |             | Details of the selected row                                     |
+| Enter          |             | Details of the selected row (`s` saves, `c` copies the text)    |
 | Esc            |             | Clear filter                                                    |
 | `Ctrl-L`       |             | Redraw and read data now                                        |
 

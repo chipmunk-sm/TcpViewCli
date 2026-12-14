@@ -125,19 +125,26 @@ void LineEditor::draw(Terminal &terminal, int y, int x, int width, int style) co
     terminal.showCursor(true, y, x + cursorColumn - offset);
 }
 
-void showText(DialogHost &host, const std::string &title, const std::string &text)
+void showText(DialogHost &host, const std::string &title, const std::string &text,
+              const std::vector<TextAction> &actions)
 {
     std::vector<std::wstring> lines;
     for (const auto &line : splitLines(text))
         lines.push_back(widen(line));
     int top = 0;
     int left = 0;
+    std::string message;
     Terminal &t = host.terminal();
     while (!host.shouldExit()) {
         int maxWidth = displayWidth(title) + 6;
         for (const auto &line : lines)
             maxWidth = std::max(maxWidth, displayWidth(line));
-        Frame frame = centered(t, static_cast<int>(lines.size()) + 2, std::max(20, std::min(t.width() - 2, maxWidth + 4)));
+        int actionsWidth = 9;
+        for (const auto &action : actions)
+            actionsWidth += 3 + displayWidth(action.label);
+        actionsWidth += std::max(14, 3 * static_cast<int>(std::to_string(lines.size()).size()) + 7);
+        Frame frame = centered(t, static_cast<int>(lines.size()) + 2,
+                               std::max({20, actionsWidth, std::min(t.width() - 2, maxWidth + 4)}));
         frame.h = std::max(frame.h, std::min(5, t.height()));
         int innerH = std::max(1, frame.h - 2);
         int innerW = std::max(1, frame.w - 4);
@@ -146,14 +153,37 @@ void showText(DialogHost &host, const std::string &title, const std::string &tex
         top = std::max(0, std::min(top, maxTop));
         left = std::max(0, std::min(left, maxLeft));
 
-        host.drawBackground();
-        std::string hint = " q:close";
+        struct HintItem {
+            std::string text;
+            int action;
+        };
+        std::vector<HintItem> items;
+        for (size_t i = 0; i < actions.size(); ++i)
+            items.push_back({std::string(1, static_cast<char>(actions[i].key)) + ":" + actions[i].label,
+                             static_cast<int>(i)});
+        items.push_back({"q:close", -1});
+        std::string hint;
+        for (const auto &item : items)
+            hint += " " + item.text;
         if (maxTop > 0)
             hint += " " + std::to_string(top + 1) + "-" +
                     std::to_string(std::min<int>(top + innerH, static_cast<int>(lines.size()))) + "/" +
                     std::to_string(lines.size());
         hint += " ";
+        int hintWidth = displayWidth(hint);
+        bool hintShown = hintWidth <= frame.w - 4;
+        int hintX = frame.x + frame.w - 2 - hintWidth;
+        int bottom = frame.y + frame.h - 1;
+
+        host.drawBackground();
         drawFrame(host, frame, title, hint);
+        if (!message.empty()) {
+            int room = (hintShown ? hintX : frame.x + frame.w - 2) - (frame.x + 2) - 1;
+            std::string shown = " " + message + " ";
+            if (room > 4)
+                t.putText(bottom, frame.x + 2, shown, std::min(displayWidth(shown), room),
+                          host.theme().style("popup_title"));
+        }
         for (int i = 0; i < innerH; ++i) {
             size_t index = static_cast<size_t>(top + i);
             if (index >= lines.size())
@@ -170,6 +200,34 @@ void showText(DialogHost &host, const std::string &title, const std::string &tex
         }
         if (isClose(event) || event.key == Key::Enter)
             return;
+        if (event.key == Key::Char) {
+            auto found = std::find_if(actions.begin(), actions.end(),
+                                      [&](const TextAction &action) { return action.key == event.ch; });
+            if (found != actions.end()) {
+                if (found->run)
+                    message = found->run();
+                continue;
+            }
+        }
+        if (event.key == Key::Mouse && event.mouse == MouseAction::Press && hintShown && event.y == bottom) {
+            int x = hintX;
+            int hit = -2;
+            for (const auto &item : items) {
+                x += 1;
+                int w = displayWidth(item.text);
+                if (event.x >= x && event.x < x + w)
+                    hit = item.action;
+                x += w;
+            }
+            if (hit == -1)
+                return;
+            if (hit >= 0) {
+                const auto &action = actions[static_cast<size_t>(hit)];
+                if (action.run)
+                    message = action.run();
+                continue;
+            }
+        }
         switch (event.key) {
         case Key::Up: --top; break;
         case Key::Down: ++top; break;

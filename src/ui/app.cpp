@@ -19,6 +19,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 
 #ifndef TCPVIEW_VERSION
 #define TCPVIEW_VERSION "dev"
@@ -769,7 +770,7 @@ void App::actionWhois()
         text += "whois failed: " + error + "\n" + output;
     else
         text += output;
-    showText(*this, "whois " + address, text);
+    showText(*this, "whois " + address, text, textActions("whois-" + address, text));
 }
 
 void App::actionCopy()
@@ -779,7 +780,13 @@ void App::actionCopy()
         setStatus("No row selected", true);
         return;
     }
-    std::string sequence = "\033]52;c;" + base64Encode(rowLine(*current().view, *row)) + "\a";
+    writeClipboard(rowLine(*current().view, *row));
+    setStatus("Row copied to the clipboard (OSC 52)");
+}
+
+void App::writeClipboard(const std::string &text)
+{
+    std::string sequence = "\033]52;c;" + base64Encode(text) + "\a";
     std::string data = sequence;
     if (std::getenv("TMUX")) {
         std::string wrapped = "\033Ptmux;";
@@ -792,7 +799,51 @@ void App::actionCopy()
         data += wrapped;
     }
     m_terminal.writeRaw(data);
-    setStatus("Row copied to the clipboard (OSC 52)");
+}
+
+std::string App::saveText(const std::string &name, const std::string &text)
+{
+    std::string directory = m_config.exportDirectory.empty() ? "~" : m_config.exportDirectory;
+    if (directory.size() > 1 && directory.back() == '/')
+        directory.pop_back();
+    std::string path = directory + "/tcpview-" + name + "-" + formatTime(std::time(nullptr), "%Y%m%d-%H%M%S") + ".txt";
+    if (!prompt(*this, "Save", "File name:", path) || path.empty())
+        return std::string();
+    path = expandHome(path);
+    struct stat st;
+    if (stat(path.c_str(), &st) == 0) {
+        if (S_ISDIR(st.st_mode)) {
+            setStatus(path + " is a directory", true);
+            return "Is a directory";
+        }
+        if (!confirm(*this, "Overwrite " + path + "?"))
+            return std::string();
+    }
+    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    out << text;
+    if (!text.empty() && text.back() != '\n')
+        out << '\n';
+    out.close();
+    if (!out) {
+        std::string error = "Cannot write " + path + ": " + std::strerror(errno);
+        setStatus(error, true);
+        return "Save failed";
+    }
+    setStatus("Saved to " + path);
+    return "Saved";
+}
+
+std::vector<TextAction> App::textActions(const std::string &name, const std::string &text)
+{
+    return {
+        {L's', "save", [this, name, text]() { return saveText(name, text); }},
+        {L'c', "copy",
+         [this, text]() {
+             writeClipboard(text);
+             setStatus("Copied to the clipboard (OSC 52)");
+             return std::string("Copied");
+         }},
+    };
 }
 
 void App::actionSave()
@@ -869,7 +920,8 @@ void App::actionDetails()
     const Row *row = current().table.selected();
     if (!row)
         return;
-    showText(*this, current().view->title(), current().view->details(*row));
+    std::string text = current().view->details(*row);
+    showText(*this, current().view->title(), text, textActions(std::string(current().view->id()) + "-row", text));
 }
 
 void App::actionOpenFiles()
