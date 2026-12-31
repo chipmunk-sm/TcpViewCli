@@ -1,4 +1,4 @@
-# tcpview-cli (Experimental / not manually tested)
+# tcpview-cli
 
 [![build](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/build.yml/badge.svg)](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/build.yml)
 [![Dependabot Updates](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/chipmunk-sm/TcpViewCli/actions/workflows/dependabot/dependabot-updates)
